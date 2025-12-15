@@ -20,22 +20,16 @@ export default defineConfig({
   projects: [
     {
       name: 'chromium',
-      use: { 
-        ...devices['Desktop Chrome'],
-      },
+      use: { ...devices['Desktop Chrome'] },
     },
   ],
 
   webServer: {
-    command: process.platform === 'win32' 
-      ? 'python -m http.server 8000'
-      : 'python3 -m http.server 8000',
+    command: 'python -m http.server 8000',
     url: 'http://127.0.0.1:8000',
     reuseExistingServer: !process.env.CI,
     timeout: 120 * 1000,
     cwd: __dirname,
-    stdout: 'pipe',
-    stderr: 'pipe',
   },
 });
 

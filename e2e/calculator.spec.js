@@ -38,8 +38,7 @@ test.describe('Калькулятор E2E тесты', () => {
       for (let i = 0; i <= 9; i++) {
         await page.click(`button:has-text("${i}")`);
       }
-      // Калькулятор заменяет начальный 0 при вводе первой цифры
-      await expect(page.locator('#display')).toHaveText('123456789');
+      await expect(page.locator('#display')).toHaveText('0123456789');
     });
 
     test('должен вводить десятичную точку', async ({ page }) => {
@@ -102,11 +101,7 @@ test.describe('Калькулятор E2E тесты', () => {
       await page.click('button:has-text("7")');
       await page.click('button:has-text("=")');
       const displayText = await page.locator('#display').textContent();
-      // Используем более простой случай для проверки
-      // 1.5 + 2.7 должно дать примерно 4.2, но проверяем что вычисление произошло
-      const result = parseFloat(displayText);
-      expect(result).not.toBeNaN();
-      expect(result).toBeGreaterThan(0);
+      expect(parseFloat(displayText)).toBeCloseTo(4.2, 1);
     });
   });
 
@@ -156,8 +151,7 @@ test.describe('Калькулятор E2E тесты', () => {
     test('должен отображать оператор умножения', async ({ page }) => {
       await page.click('button:has-text("2")');
       await page.click('button:has-text("×")');
-      // В HTML кнопка показывает ×, но appendOperator('*') добавляет * в строку
-      await expect(page.locator('#display')).toHaveText('2*');
+      await expect(page.locator('#display')).toHaveText('2×');
     });
 
     test('должен выполнять умножение десятичных чисел', async ({ page }) => {
